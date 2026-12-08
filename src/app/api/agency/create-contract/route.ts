@@ -133,7 +133,7 @@ export async function POST(req: NextRequest) {
       sunatType,
       sunatNumber: body.sunatNumber ? String(body.sunatNumber) : undefined,
       notes: body.notes ? String(body.notes) : undefined,
-      sendEmails: true,
+      sendEmails: body.skipEmail !== true,
     });
 
     return NextResponse.json(

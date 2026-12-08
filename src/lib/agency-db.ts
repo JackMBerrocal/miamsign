@@ -247,6 +247,47 @@ export interface CreateAgencyOrderInput {
 export async function createFullAgencyOrder(input: CreateAgencyOrderInput) {
   await ensureAgencyTables();
 
+  const cleanOp = input.operationCode?.trim() || "";
+  if (
+    input.source === "WEB_AUTO" &&
+    cleanOp.length >= 6 &&
+    cleanOp.toUpperCase() !== "MANUAL"
+  ) {
+    const existingRows = await prisma.$queryRaw<
+      Array<{
+        id: string;
+        order_code: string;
+        contract_id: string | null;
+        client_email: string;
+      }>
+    >`
+      SELECT id, order_code, contract_id, client_email
+      FROM agency_orders
+      WHERE source = 'WEB_AUTO'
+        AND operation_code = ${cleanOp}
+        AND created_at >= NOW() - INTERVAL '30 days'
+      ORDER BY created_at DESC
+      LIMIT 1;
+    `;
+    const dup = existingRows[0];
+    if (dup && dup.contract_id) {
+      const baseUrl = getPortalBaseUrl();
+      return {
+        orderId: dup.id,
+        orderCode: dup.order_code,
+        contractId: dup.contract_id,
+        contractUrl: `${baseUrl}/sign/${dup.contract_id}`,
+        portalUrl: `${baseUrl}/portal`,
+        clientEmail: dup.client_email,
+        initialPassword: null,
+        isNewAccount: false,
+        receiptEmailSent: false,
+        contractEmailSent: false,
+        deduplicated: true,
+      };
+    }
+  }
+
   const orderCode = await generateNextOrderCode();
   const orderId = crypto.randomUUID();
   const normalizedEmail = input.clientEmail.trim().toLowerCase();

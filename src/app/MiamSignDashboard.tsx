@@ -1432,7 +1432,7 @@ export default function MiamSignDashboard({
                       >
                         <div className="px-4 py-2.5 bg-gray-50 border-b border-gray-200 text-xs text-gray-600 space-y-0.5">
                           <div>
-                            <strong>De:</strong> &quot;MiamSign - Legal&quot; &lt;noreply@miam.com.pe&gt;
+                            <strong>De:</strong> &quot;MiamSign · Contratos MIAM&quot; &lt;info@miam.com.pe&gt;
                           </div>
                           <div>
                             <strong>Para:</strong> {clientEmail || "cliente@empresa.pe"}

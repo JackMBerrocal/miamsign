@@ -381,7 +381,7 @@ function renderBentoNoirShell(opts: BentoShellOptions): string {
                     MIAM DIGITAL STUDIO S.A.C. &bull; RUC 20615782344
                   </td>
                   <td class="footer-right" align="right" valign="middle" style="font-size:11.5px;color:#94a3b8;white-space:nowrap;">
-                    <a href="mailto:contacto@miam.com.pe" style="color:#cbd5e1;text-decoration:none;">contacto@miam.com.pe</a> &bull; +51 936 400 058
+                    <a href="mailto:info@miam.com.pe" style="color:#cbd5e1;text-decoration:none;">info@miam.com.pe</a> &bull; <a href="mailto:soporte@miam.com.pe" style="color:#cbd5e1;text-decoration:none;">soporte@miam.com.pe</a> &bull; +51 936 400 058
                   </td>
                 </tr>
                 <tr>
